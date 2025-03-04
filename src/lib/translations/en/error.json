@@ -1,0 +1,9 @@
+{
+	"invalid_email": "The email you entered are invalid",
+	"password_too_short": "Password must be at least 8 characters long",
+	"password_no_number": "Password must contain at least one number",
+	"password_no_lowercase": "Password must contain at least one lowercase letter",
+	"password_no_uppercase": "Password must contain at least one uppercase letter",
+	"password_no_special_character": "Password must contain at least one special character",
+	"passwords_do_not_match": "Password do not match"
+}

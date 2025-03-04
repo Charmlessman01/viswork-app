@@ -1,0 +1,16 @@
+{
+  "email": "Email",
+  "placeholder": {
+    "email": "Enter your email address",
+    "password": "Enter your password",
+    "password-confirm": "Confirm your new password"
+  },
+  "password": "Password",
+  "submit": "Submit",
+  "confirm-password": "Confirm Password",
+  "dashboard": "Dashboard",
+  "main": "Main",
+  "streaming": "Streaming",
+  "parking": "Ilegal Parking",
+  "analytics": "Analytics"
+}

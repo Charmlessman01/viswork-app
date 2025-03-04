@@ -1,0 +1,16 @@
+{
+  "email": "Email",
+  "placeholder": {
+    "email": "Masukan alamat email anda",
+    "password": "Masukan kata sandi anda",
+    "password-confirm": "Konfirmasi kata sandi baru anda"
+  },
+  "password": "Kata Sandi",
+  "submit": "Kirim",
+  "confirm-password": "Konfirmasi Kata Sandi",
+  "dashboard": "Dasbor",
+  "main": "Utama",
+  "streaming": "Siaran Langsung",
+  "parking": "Parkir Ilegal",
+  "analytics": "Analitik"
+}
