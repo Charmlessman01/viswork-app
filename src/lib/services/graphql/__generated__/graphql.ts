@@ -19,6 +19,13 @@ export type Scalars = {
   Upload: { input: any; output: any; }
 };
 
+export enum AnalyticsSpan {
+  Daily = 'DAILY',
+  Monthly = 'MONTHLY',
+  Weekly = 'WEEKLY',
+  Yearly = 'YEARLY'
+}
+
 export type Cctv = {
   __typename?: 'Cctv';
   /**
@@ -68,6 +75,20 @@ export enum CctvStatus {
   Offline = 'OFFLINE',
   Online = 'ONLINE'
 }
+
+/**
+ * Represents data for the chart in the dashboard page.
+ *
+ * This struct contains the date and the number of detections for that date.
+ *
+ * - `date`: The date the data is for.
+ * - `value`: The number of detections on that date.
+ */
+export type DashboardChartData = {
+  __typename?: 'DashboardChartData';
+  date: Scalars['DateTime']['output'];
+  value: Scalars['Int']['output'];
+};
 
 /**
  * Represents statistics for the dashboard page.
@@ -524,6 +545,21 @@ export type Query = {
    */
   cctvs: Array<Cctv>;
   /**
+   * Returns data for the chart in the dashboard page.
+   *
+   * This function returns a list of `DashboardChartData` objects, which
+   * contain the date and the number of detections for that date.
+   *
+   * Requires the `dashboard` permission.
+   *
+   * # Errors
+   *
+   * If the user is not authenticated, an error is returned.
+   * If the user does not have the `dashboard` permission, an error is returned.
+   * If there is an error when querying the database, an error is returned.
+   */
+  dashboardChart: Array<DashboardChartData>;
+  /**
    * Returns statistics for the dashboard page.
    *
    * Requires the `dashboard` permission.
@@ -538,35 +574,20 @@ export type Query = {
    */
   dashboardStats: DashboardStats;
   /**
-   * Returns a paginated list of detection dates for the dashboard page.
+   * Returns a list of detections for the given span.
    *
-   * This function will return a list of dates for detections in the database,
-   * starting from the given `offset` and limited to `limit` number of items.
+   * This function returns a list of detections in the given span.
+   * The span is specified by the `start_date` and `end_date` arguments.
+   * The results can be paginated by providing an optional `limit` and `offset`.
    *
-   * Requires the `dashboard` permission.
-   *
-   * # Errors
-   *
-   * If the user is not authenticated, an error is returned.
-   * If the user does not have the `dashboard` permission, an error is returned.
-   * If there is an error when querying the database, an error is returned.
-   */
-  dashboardStatsChart: Array<Scalars['DateTime']['output']>;
-  /**
-   * Returns a paginated list of detections for the analytics page.
-   *
-   * This function will return a list of detections in the database,
-   * starting from the given `offset` and limited to `limit` number of items.
-   *
-   * Requires the `analytics` permission.
+   * Requires the `Analytics` permission.
    *
    * # Errors
    *
-   * If the user is not authenticated, an error is returned.
-   * If the user does not have the `analytics` permission, an error is returned.
-   * If there is an error when querying the database, an error is returned.
+   * * `GraphqlError::Context` if the database context is missing
+   * * `ModelError` if there is an error when querying the database
    */
-  detectionPagination: Array<Detection>;
+  detections: Array<Detection>;
   /**
    * Returns the currently authenticated user.
    *
@@ -599,23 +620,57 @@ export type Query = {
    */
   system: System;
   /**
+   * Returns the total number of detections for the given span.
+   *
+   * This function returns the total number of detections in the given span.
+   * The span is specified by the `start_date` and `end_date` arguments.
+   *
+   * Requires the `Analytics` permission.
+   *
+   * # Errors
+   *
+   * * `GraphqlError::Context` if the database context is missing
+   * * `ModelError` if there is an error when querying the database
+   */
+  totalDetections: Scalars['Int']['output'];
+  /**
    * Returns all users in the system, hidden or not.
    *
    * Requires the `user:read` permission.
    */
   users: Array<User>;
+  /**
+   * Returns the number of detections for each vehicle type for each date in
+   * the given time span.
+   *
+   * Requires the `analytics` permission.
+   *
+   * The returned struct contains the date and the number of detections of each
+   * vehicle type for that date.
+   */
+  vehicleChart: Array<VehicleChartData>;
 };
 
 
-export type QueryDashboardStatsChartArgs = {
-  limit: Scalars['Int']['input'];
-  offset: Scalars['Int']['input'];
+export type QueryDetectionsArgs = {
+  classes: Array<Scalars['String']['input']>;
+  endDate: Scalars['DateTime']['input'];
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  startDate: Scalars['DateTime']['input'];
 };
 
 
-export type QueryDetectionPaginationArgs = {
-  limit: Scalars['Int']['input'];
-  offset: Scalars['Int']['input'];
+export type QueryTotalDetectionsArgs = {
+  classes: Array<Scalars['String']['input']>;
+  endDate: Scalars['DateTime']['input'];
+  startDate: Scalars['DateTime']['input'];
+};
+
+
+export type QueryVehicleChartArgs = {
+  cctvId?: InputMaybe<Scalars['Id']['input']>;
+  span: AnalyticsSpan;
 };
 
 export type Role = {
@@ -740,10 +795,58 @@ export type UserData = {
   role: Role;
 };
 
+export type VehicleChartData = {
+  __typename?: 'VehicleChartData';
+  bikes: Scalars['Int']['output'];
+  buses: Scalars['Int']['output'];
+  cars: Scalars['Int']['output'];
+  date: Scalars['DateTime']['output'];
+  motorcycles: Scalars['Int']['output'];
+  trucks: Scalars['Int']['output'];
+};
+
+export type VehicleAnalyticsQueryVariables = Exact<{
+  span: AnalyticsSpan;
+  cctvId: Scalars['Id']['input'];
+}>;
+
+
+export type VehicleAnalyticsQuery = { __typename?: 'Query', vehicleChart: Array<{ __typename?: 'VehicleChartData', date: any, cars: number, motorcycles: number, buses: number, trucks: number, bikes: number }> };
+
+export type TotalDetectionsQueryVariables = Exact<{
+  classes: Array<Scalars['String']['input']> | Scalars['String']['input'];
+  startDate: Scalars['DateTime']['input'];
+  endDate: Scalars['DateTime']['input'];
+}>;
+
+
+export type TotalDetectionsQuery = { __typename?: 'Query', totalDetections: number };
+
+export type DetectionsQueryVariables = Exact<{
+  classes: Array<Scalars['String']['input']> | Scalars['String']['input'];
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  startDate: Scalars['DateTime']['input'];
+  endDate: Scalars['DateTime']['input'];
+}>;
+
+
+export type DetectionsQuery = { __typename?: 'Query', detections: Array<{ __typename?: 'Detection', id: any, class: string, timestamp: any, cctv?: { __typename?: 'Cctv', name: string } | null }> };
+
+export type CctvIdNamesQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type CctvIdNamesQuery = { __typename?: 'Query', cctvs: Array<{ __typename?: 'Cctv', id: any, name: string }> };
+
 export type DashboardStatsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
 export type DashboardStatsQuery = { __typename?: 'Query', dashboardStats: { __typename?: 'DashboardStats', carThisMonth: number, carGrowth: number, motorcycleThisMonth: number, motorcycleGrowth: number, personThisMonth: number, personGrowth: number, violationThisMonth: number, violationGrowth: number } };
+
+export type DashboardChartQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type DashboardChartQuery = { __typename?: 'Query', dashboardChart: Array<{ __typename?: 'DashboardChartData', date: any, value: number }> };
 
 export type MeQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -751,5 +854,10 @@ export type MeQueryVariables = Exact<{ [key: string]: never; }>;
 export type MeQuery = { __typename?: 'Query', me: { __typename?: 'User', id: any, email: string, hidden: boolean, data: { __typename?: 'UserData', avatarId?: any | null, name?: string | null, role: { __typename?: 'Role', id: any, name: string, permissions: Array<Permission> } } } };
 
 
+export const VehicleAnalyticsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"VehicleAnalytics"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"span"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"AnalyticsSpan"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"cctvId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"Id"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"vehicleChart"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"span"},"value":{"kind":"Variable","name":{"kind":"Name","value":"span"}}},{"kind":"Argument","name":{"kind":"Name","value":"cctvId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"cctvId"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"date"}},{"kind":"Field","name":{"kind":"Name","value":"cars"}},{"kind":"Field","name":{"kind":"Name","value":"motorcycles"}},{"kind":"Field","name":{"kind":"Name","value":"buses"}},{"kind":"Field","name":{"kind":"Name","value":"trucks"}},{"kind":"Field","name":{"kind":"Name","value":"bikes"}}]}}]}}]} as unknown as DocumentNode<VehicleAnalyticsQuery, VehicleAnalyticsQueryVariables>;
+export const TotalDetectionsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"TotalDetections"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"classes"}},"type":{"kind":"NonNullType","type":{"kind":"ListType","type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"startDate"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"DateTime"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"endDate"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"DateTime"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"totalDetections"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"classes"},"value":{"kind":"Variable","name":{"kind":"Name","value":"classes"}}},{"kind":"Argument","name":{"kind":"Name","value":"startDate"},"value":{"kind":"Variable","name":{"kind":"Name","value":"startDate"}}},{"kind":"Argument","name":{"kind":"Name","value":"endDate"},"value":{"kind":"Variable","name":{"kind":"Name","value":"endDate"}}}]}]}}]} as unknown as DocumentNode<TotalDetectionsQuery, TotalDetectionsQueryVariables>;
+export const DetectionsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Detections"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"classes"}},"type":{"kind":"NonNullType","type":{"kind":"ListType","type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"limit"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"offset"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"startDate"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"DateTime"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"endDate"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"DateTime"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"detections"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"classes"},"value":{"kind":"Variable","name":{"kind":"Name","value":"classes"}}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"Variable","name":{"kind":"Name","value":"limit"}}},{"kind":"Argument","name":{"kind":"Name","value":"offset"},"value":{"kind":"Variable","name":{"kind":"Name","value":"offset"}}},{"kind":"Argument","name":{"kind":"Name","value":"startDate"},"value":{"kind":"Variable","name":{"kind":"Name","value":"startDate"}}},{"kind":"Argument","name":{"kind":"Name","value":"endDate"},"value":{"kind":"Variable","name":{"kind":"Name","value":"endDate"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"class"}},{"kind":"Field","name":{"kind":"Name","value":"timestamp"}},{"kind":"Field","name":{"kind":"Name","value":"cctv"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}}]}}]}}]}}]} as unknown as DocumentNode<DetectionsQuery, DetectionsQueryVariables>;
+export const CctvIdNamesDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"CctvIdNames"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"cctvs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}}]}}]}}]} as unknown as DocumentNode<CctvIdNamesQuery, CctvIdNamesQueryVariables>;
 export const DashboardStatsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"DashboardStats"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"dashboardStats"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"carThisMonth"}},{"kind":"Field","name":{"kind":"Name","value":"carGrowth"}},{"kind":"Field","name":{"kind":"Name","value":"motorcycleThisMonth"}},{"kind":"Field","name":{"kind":"Name","value":"motorcycleGrowth"}},{"kind":"Field","name":{"kind":"Name","value":"personThisMonth"}},{"kind":"Field","name":{"kind":"Name","value":"personGrowth"}},{"kind":"Field","name":{"kind":"Name","value":"violationThisMonth"}},{"kind":"Field","name":{"kind":"Name","value":"violationGrowth"}}]}}]}}]} as unknown as DocumentNode<DashboardStatsQuery, DashboardStatsQueryVariables>;
+export const DashboardChartDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"DashboardChart"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"dashboardChart"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"date"}},{"kind":"Field","name":{"kind":"Name","value":"value"}}]}}]}}]} as unknown as DocumentNode<DashboardChartQuery, DashboardChartQueryVariables>;
 export const MeDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Me"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"me"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"email"}},{"kind":"Field","name":{"kind":"Name","value":"hidden"}},{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"avatarId"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"role"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"permissions"}}]}}]}}]}}]}}]} as unknown as DocumentNode<MeQuery, MeQueryVariables>;

@@ -31,3 +31,16 @@ export async function check_auth(): Promise<{ ok: boolean; access_token?: string
 		return { ok: false };
 	}
 }
+
+export async function set_locale(locale: string): Promise<boolean> {
+	try {
+		const res = await fetch('/actions/locale', {
+			method: 'POST',
+			body: JSON.stringify({ locale })
+		});
+
+		return res.ok;
+	} catch (error) {
+		return false;
+	}
+}

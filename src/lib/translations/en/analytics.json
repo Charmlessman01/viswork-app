@@ -1,0 +1,12 @@
+{
+  "span": {
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "monthly": "Monthly",
+    "yearly": "Yearly"
+  },
+  "allCctv": "All CCTV",
+  "loadingData": "Loading data {{percent}}%",
+  "vehicleCapture": "Captured Vehicle",
+  "vehicleCaptureDescription": "List of the vehicles that captured or detected"
+}

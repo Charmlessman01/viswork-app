@@ -12,5 +12,27 @@
   "main": "Main",
   "streaming": "Streaming",
   "parking": "Ilegal Parking",
-  "analytics": "Analytics"
+  "analytics": "Analytics",
+  "car": "Car",
+  "motorcycle": "Motorcycle",
+  "person": "Person",
+  "violation": "Violation",
+  "light": "Light",
+  "dark": "Dark",
+  "logout": {
+    "title": "Logout",
+    "description": "Are you sure you want to logout?"
+  },
+  "cancel": "Cancel",
+  "vehicle": "Vehicle",
+  "crowd": "Crowd",
+  "download": "Download",
+  "truck": "Truck",
+  "bus": "Bus",
+  "bicycle": "Bicycle",
+  "class": "Class",
+  "date": "Date",
+  "cctv": "Cctv",
+  "search": "Search...",
+  "selectDate": "Select Date"
 }

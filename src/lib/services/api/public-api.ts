@@ -18,4 +18,8 @@ export default class PublicApi extends BaseApi {
 	): Promise<ApiResult<{ access_token: string; refresh_token: string }>> {
 		return this.post('auth', { email, password, remember }, { 'X-CSRF-Token': csrf });
 	}
+
+	public logout(token: string): Promise<ApiResult<boolean>> {
+		return this.delete('auth', { Authorization: `Bearer ${token}` });
+	}
 }

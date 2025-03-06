@@ -14,3 +14,12 @@ export const DASHBOARD_STATS = graphql(`
 		}
 	}
 `);
+
+export const DASHBOARD_CHART = graphql(`
+	query DashboardChart {
+		dashboardChart {
+			date
+			value	
+		}
+	}	
+`);

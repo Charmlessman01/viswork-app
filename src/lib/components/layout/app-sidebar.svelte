@@ -5,6 +5,12 @@
 	import type { ComponentType } from 'svelte';
 	import { ChartBar, Home, ParkingSquare, Video, type Icon } from 'lucide-svelte';
 	import { page } from '$app/state';
+	import { IsTablet } from '@/hooks/is-tablet.svelte';
+	import ThemeSwitcher from './theme-switcher.svelte';
+	import { env } from '$env/dynamic/public';
+	import LanguageSwitcher from './language-switcher.svelte';
+	import Logout from './logout.svelte';
+	import { IsMobile } from '@/hooks/is-mobile.svelte';
 
 	interface SidebarGroups {
 		[key: string]: {
@@ -21,29 +27,37 @@
 				icon: Home,
 				route: '/'
 			},
-            {
-                name: $t('common.streaming'),
-                icon: Video,
-                route: '/streaming'
-            },
-            {
-                name: $t('common.parking'),
-                icon: ParkingSquare,
-                route: '/parking'
-            },
-            {
-                name: $t('common.analytics'),
-                icon: ChartBar,
-                route: '/analytics'
-            }
+			{
+				name: $t('common.streaming'),
+				icon: Video,
+				route: '/streaming'
+			},
+			{
+				name: $t('common.parking'),
+				icon: ParkingSquare,
+				route: '/parking'
+			},
+			{
+				name: $t('common.analytics'),
+				icon: ChartBar,
+				route: '/analytics'
+			}
 		]
 	};
 
 	const sidebar = Sidebar.useSidebar();
 	const pathname = $derived.by(() => page.url.pathname);
+	const isTablet = new IsTablet();
+	const isMobile = new IsMobile();
+
+	$effect(() => {
+		if (isTablet.current) {
+			sidebar.setOpen(false);
+		}
+	});
 </script>
 
-<Sidebar.Root variant="inset" collapsible="icon">
+<Sidebar.Root variant={isMobile.current ? 'floating' : 'inset'} collapsible="icon">
 	<Sidebar.Header>
 		<Logo placement="sidebar" showText={sidebar.open} />
 	</Sidebar.Header>
@@ -70,4 +84,14 @@
 			</Sidebar.Group>
 		{/each}
 	</Sidebar.Content>
+	<Sidebar.Footer>
+		<LanguageSwitcher />
+		<ThemeSwitcher />
+		<Logout />
+		{#if sidebar.open && env.PUBLIC_APP_VARIANT !== 'sag'}
+			<div class="rounded-md bg-muted p-2 text-xs">
+				Powered by <a href="https://sansathan.io" class="text-primary">Sans Athan Group</a>
+			</div>
+		{/if}
+	</Sidebar.Footer>
 </Sidebar.Root>

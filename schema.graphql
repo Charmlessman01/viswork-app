@@ -4,6 +4,13 @@ schema {
   subscription: Subscription
 }
 
+enum AnalyticsSpan {
+  DAILY
+  MONTHLY
+  WEEKLY
+  YEARLY
+}
+
 type Cctv {
   """
   Returns the creation time of the CCTV.
@@ -51,6 +58,19 @@ type Cctv {
 enum CctvStatus {
   OFFLINE
   ONLINE
+}
+
+"""
+Represents data for the chart in the dashboard page.
+
+This struct contains the date and the number of detections for that date.
+
+- `date`: The date the data is for.
+- `value`: The number of detections on that date.
+"""
+type DashboardChartData {
+  date: DateTime!
+  value: Int!
 }
 
 """
@@ -360,6 +380,21 @@ type Query {
   """
   cctvs: [Cctv!]!
   """
+  Returns data for the chart in the dashboard page.
+  
+  This function returns a list of `DashboardChartData` objects, which
+  contain the date and the number of detections for that date.
+  
+  Requires the `dashboard` permission.
+  
+  # Errors
+  
+  If the user is not authenticated, an error is returned.
+  If the user does not have the `dashboard` permission, an error is returned.
+  If there is an error when querying the database, an error is returned.
+  """
+  dashboardChart: [DashboardChartData!]!
+  """
   Returns statistics for the dashboard page.
   
   Requires the `dashboard` permission.
@@ -374,35 +409,20 @@ type Query {
   """
   dashboardStats: DashboardStats!
   """
-  Returns a paginated list of detection dates for the dashboard page.
+  Returns a list of detections for the given span.
   
-  This function will return a list of dates for detections in the database,
-  starting from the given `offset` and limited to `limit` number of items.
+  This function returns a list of detections in the given span.
+  The span is specified by the `start_date` and `end_date` arguments.
+  The results can be paginated by providing an optional `limit` and `offset`.
   
-  Requires the `dashboard` permission.
-  
-  # Errors
-  
-  If the user is not authenticated, an error is returned.
-  If the user does not have the `dashboard` permission, an error is returned.
-  If there is an error when querying the database, an error is returned.
-  """
-  dashboardStatsChart(limit: Int!, offset: Int!): [DateTime!]!
-  """
-  Returns a paginated list of detections for the analytics page.
-  
-  This function will return a list of detections in the database,
-  starting from the given `offset` and limited to `limit` number of items.
-  
-  Requires the `analytics` permission.
+  Requires the `Analytics` permission.
   
   # Errors
   
-  If the user is not authenticated, an error is returned.
-  If the user does not have the `analytics` permission, an error is returned.
-  If there is an error when querying the database, an error is returned.
+  * `GraphqlError::Context` if the database context is missing
+  * `ModelError` if there is an error when querying the database
   """
-  detectionPagination(limit: Int!, offset: Int!): [Detection!]!
+  detections(classes: [String!]!, endDate: DateTime!, limit: Int, offset: Int, startDate: DateTime!): [Detection!]!
   """
   Returns the currently authenticated user.
   
@@ -435,11 +455,35 @@ type Query {
   """
   system: System!
   """
+  Returns the total number of detections for the given span.
+  
+  This function returns the total number of detections in the given span.
+  The span is specified by the `start_date` and `end_date` arguments.
+  
+  Requires the `Analytics` permission.
+  
+  # Errors
+  
+  * `GraphqlError::Context` if the database context is missing
+  * `ModelError` if there is an error when querying the database
+  """
+  totalDetections(classes: [String!]!, endDate: DateTime!, startDate: DateTime!): Int!
+  """
   Returns all users in the system, hidden or not.
   
   Requires the `user:read` permission.
   """
   users: [User!]!
+  """
+  Returns the number of detections for each vehicle type for each date in
+  the given time span.
+  
+  Requires the `analytics` permission.
+  
+  The returned struct contains the date and the number of detections of each
+  vehicle type for that date.
+  """
+  vehicleChart(cctvId: Id, span: AnalyticsSpan!): [VehicleChartData!]!
 }
 
 type Role {
@@ -553,4 +597,13 @@ type UserData {
   an error is returned.
   """
   role: Role!
+}
+
+type VehicleChartData {
+  bikes: Int!
+  buses: Int!
+  cars: Int!
+  date: DateTime!
+  motorcycles: Int!
+  trucks: Int!
 }

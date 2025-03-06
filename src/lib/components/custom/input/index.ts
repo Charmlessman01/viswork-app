@@ -4,6 +4,7 @@ import Email from './email.svelte';
 import Password from './password.svelte';
 import Checkbox from './checkbox.svelte';
 import Error from './error.svelte';
+import Search from './search.svelte';
 import { writable, type Writable } from 'svelte/store';
 
 export type InputContext<T> = {
@@ -33,4 +34,4 @@ export function createInput<T>(
 	};
 }
 
-export { Root, Label, Email, Password, Checkbox, Error };
+export { Root, Label, Email, Password, Checkbox, Error, Search };

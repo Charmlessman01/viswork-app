@@ -6,7 +6,7 @@
 	let { children } = $props();
 </script>
 
-<Sidebar.Provider>
+<Sidebar.Provider class="h-svh">
 	<AppSidebar />
 	<Sidebar.Inset class="flex h-full w-full flex-col overflow-hidden p-4">
 		<Navbar />

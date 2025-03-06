@@ -7,22 +7,25 @@
 	import Logo from '../images/logo.svelte';
 	import { IsMobile } from '@/hooks/is-mobile.svelte';
 	import { Menu } from 'lucide-svelte';
+	import { IsTablet } from '@/hooks/is-tablet.svelte';
 
 	const sidebar = Sidebar.useSidebar();
 	const { me } = useAuthContext();
 	const { apiUrl } = useGraphqlContext();
 	const isMobile = new IsMobile();
-	const mobile = $derived.by(() => isMobile.current);
+	const isTablet = new IsTablet();
 	const user = me();
 </script>
 
 <nav
-	class={mobile
+	class={isMobile.current
 		? 'flex items-center justify-between rounded-full border p-2 shadow-md'
 		: 'flex items-center justify-between border-b pb-4'}
 >
-	<Sidebar.Trigger class="hidden md:block" />
-	{#if mobile}
+	<div class="hidden md:block">
+		<Sidebar.Trigger class="hidden lg:flex" />
+	</div>
+	{#if isMobile.current}
 		<Button variant="ghost" size="icon" onclick={() => sidebar.toggle()}>
 			<Menu />
 		</Button>

@@ -1,0 +1,12 @@
+{
+  "span": {
+    "daily": "Harian",
+    "weekly": "Mingguan",
+    "monthly": "Bulanan",
+    "yearly": "Tahunan"
+  },
+  "allCctv": "Semua CCTV",
+  "loadingData": "Memuat data {{percent}}%",
+  "vehicleCapture": "Kendaraan yang ditangkap",
+  "vehicleCaptureDescription": "Daftar kendaraan yang ditangkap atau dideteksi"
+}

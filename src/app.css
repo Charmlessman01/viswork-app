@@ -21,7 +21,7 @@
 		--card-foreground: 0 0% 3.9%;
 		--border: 0 0% 89.8%;
 		--input: 0 0% 89.8%;
-		--primary: 0 0% 9%;
+		--primary: 358 69% 46%;
 		--primary-foreground: 0 0% 98%;
 		--secondary: 0 0% 96.1%;
 		--secondary-foreground: 0 0% 9%;
@@ -39,6 +39,13 @@
 		--sidebar-accent-foreground: 240 5.9% 10%;
 		--sidebar-border: 220 13% 91%;
 		--sidebar-ring: 217.2 91.2% 59.8%;
+
+		/* chart */
+		--chart-car: hsl(var(--primary));
+		--chart-truck: oklch(0.723 0.219 149.579);
+		--chart-bus: oklch(0.795 0.184 86.047);
+		--chart-motorcycle: oklch(0.705 0.213 47.604);
+		--chart-bicycle: oklch(0.623 0.214 259.815);
 	}
 
 	.dark {
@@ -52,7 +59,7 @@
 		--card-foreground: 0 0% 98%;
 		--border: 0 0% 14.9%;
 		--input: 0 0% 14.9%;
-		--primary: 0 0% 98%;
+		--primary: 358 69% 46%;
 		--primary-foreground: 0 0% 9%;
 		--secondary: 0 0% 14.9%;
 		--secondary-foreground: 0 0% 98%;

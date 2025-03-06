@@ -22,7 +22,7 @@
 				? 'text-lg'
 				: placement == 'sidebar'
 					? 'text-base'
-					: 'text-xs'} font-semibold"
+					: 'text-sm'} font-semibold"
 			class:hidden={!showText}
 		>
 			Diskominfo Kab. Nganjuk
@@ -33,17 +33,17 @@
 		<img
 			src="/sag.png"
 			alt="logo viswork"
-			class={placement == 'login' ? 'size-6' : placement == 'sidebar' ? 'size-5' : 'size-4'}
+			class={placement == 'login' ? 'size-6' : placement == 'sidebar' ? 'size-8' : 'size-6'}
 		/>
 		<h1
 			class="{placement == 'login'
 				? 'text-xl'
 				: placement == 'sidebar'
-					? 'text-lg'
-					: 'text-xs'} font-semibold"
+					? 'text-2xl'
+					: 'text-xl'} font-semibold"
 			class:hidden={!showText}
 		>
-			SAG
+			VISWORK
 		</h1>
 	</div>
 {/if}

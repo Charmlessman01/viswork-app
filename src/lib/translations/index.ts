@@ -59,7 +59,11 @@ const config: Config<Record<string, unknown>> = {
 		createLoader('en', 'login', ['/login', '/forgot-password']),
 		createLoader('id', 'login', ['/login', '/forgot-password']),
 		createLoader('en', 'forgot-password', ['/forgot-password']),
-		createLoader('id', 'forgot-password', ['/forgot-password'])
+		createLoader('id', 'forgot-password', ['/forgot-password']),
+		createLoader('en', 'dashboard', ['/']),
+		createLoader('id', 'dashboard', ['/']),
+		createLoader('en', 'analytics', ['/analytics']),
+		createLoader('id', 'analytics', ['/analytics']),
 	]
 };
 

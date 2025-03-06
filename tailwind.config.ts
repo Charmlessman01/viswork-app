@@ -4,7 +4,7 @@ import tailwindcssAnimate from 'tailwindcss-animate';
 
 const config: Config = {
 	darkMode: ['class'],
-	content: ['./src/**/*.{html,js,svelte,ts}'],
+	content: ['./src/**/*.{html,js,svelte,ts}', "./node_modules/layerchart/**/*.{svelte,js}"],
 	safelist: ['dark'],
 	theme: {
 		container: {
@@ -16,7 +16,8 @@ const config: Config = {
 		},
 		extend: {
 			backgroundImage: {
-				'login-banner': "url('/login-banner.png')"
+				'login-banner': "url('/login-banner.png')",
+				'dashboard-card': "url('/dashboard-card.png')"
 			},
 			colors: {
 				border: 'hsl(var(--border) / <alpha-value>)',

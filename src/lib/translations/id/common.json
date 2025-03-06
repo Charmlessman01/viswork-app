@@ -12,5 +12,27 @@
   "main": "Utama",
   "streaming": "Siaran Langsung",
   "parking": "Parkir Ilegal",
-  "analytics": "Analitik"
+  "analytics": "Analitik",
+  "car": "Mobil",
+  "motorcycle": "Motor",
+  "person": "Orang",
+  "violation": "Pelanggaran",
+  "light": "Terang",
+  "dark": "Gelap",
+  "logout": {
+    "title": "Keluar",
+    "description": "Apakah kamu yakin ingin keluar?"
+  },
+  "cancel": "Batal",
+  "vehicle": "Kendaraan",
+  "crowd": "Kerumunan",
+  "download": "Unduh",
+  "truck": "Truk",
+  "bus": "Bis",
+  "bicycle": "Sepeda",
+  "class": "Kelas",
+  "date": "Waktu",
+  "cctv": "Cctv",
+  "search": "Cari...",
+  "selectDate": "Pilih Tanggal"
 }
