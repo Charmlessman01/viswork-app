@@ -1,0 +1,26 @@
+{
+	"email": "Email",
+	"name": "Name",
+	"role": "Role",
+	"add": {
+		"title": "Add User"
+	},
+	"placeholder": {
+		"name": "Name",
+		"role": "Select Role"
+	},
+	"error": {
+		"nameRequired": "Name required"
+	},
+	"adding": "Adding user...",
+	"added": "User added",
+	"deleted": "User deleted",
+	"delete": {
+		"title": "Delete User",
+		"description": "Are you sure you want to delete user {{email}}?"
+	},
+	"edit": {
+		"title": "Edit User"
+	},
+	"updated": "User updated"
+}

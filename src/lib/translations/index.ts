@@ -64,6 +64,18 @@ const config: Config<Record<string, unknown>> = {
 		createLoader('id', 'dashboard', ['/']),
 		createLoader('en', 'analytics', ['/analytics']),
 		createLoader('id', 'analytics', ['/analytics']),
+		createLoader('en', 'cctv', ['/cctv']),
+		createLoader('id', 'cctv', ['/cctv']),
+		createLoader('en', 'role', ['/role']),
+		createLoader('id', 'role', ['/role']),
+		createLoader('en', 'user', ['/user']),
+		createLoader('id', 'user', ['/user']),
+		createLoader('en', 'streaming', ['/streaming']),
+		createLoader('id', 'streaming', ['/streaming']),
+		createLoader('en', 'system', ['/system']),
+		createLoader('id', 'system', ['/system']),
+		createLoader('en', 'profile', ['/profile']),
+		createLoader('id', 'profile', ['/profile'])
 	]
 };
 

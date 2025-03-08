@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { env } from '$env/dynamic/public';
-	const variant = env.PUBLIC_APP_VARIANT || 'sag';
+	import { getAppVariant, AppVariant } from '@/const';
+	const variant = getAppVariant();
 </script>
 
-{#if variant === 'diskominfo-nganjuk'}
+{#if variant === AppVariant.DiskominfoNgk}
 	<h2 class="text-muted-foreground">
 		Powered by <a href="https://sansathan.io" class="text-primary">Sans Athan Group</a>
 	</h2>
-{:else if variant === 'sag'}
+{:else if variant === AppVariant.Sag}
 	<h2 class="text-muted-foreground">Sans Athan Group</h2>
 {/if}

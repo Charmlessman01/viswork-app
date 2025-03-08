@@ -6,71 +6,49 @@
 		type PaginationState,
 		type ColumnDef
 	} from '@tanstack/table-core';
-	import type { Detection } from '../../../../routes/(auth)/analytics/types';
-	import {
-		createSvelteTable,
-		FlexRender,
-		renderComponent,
-		renderSnippet
-	} from '@/components/ui/data-table';
+	import type { Detection } from '.';
+	import { createSvelteTable, FlexRender, renderComponent } from '@/components/ui/data-table';
 	import * as Pagination from '@/components/ui/pagination';
 	import { ChevronLeft, ChevronRight } from 'lucide-svelte';
 	import moment from 'moment';
 	import { t } from '@/translations';
-	import { createRawSnippet } from 'svelte';
 	import CapturedImage from '@/components/images/captured-image.svelte';
 
 	type Props = {
 		data: Detection[];
-		totalPage: number;
 		page: number;
+		count: number;
 	};
 
-	let { data, totalPage, page = $bindable(1) }: Props = $props();
+	let { data, page = $bindable(1), count }: Props = $props();
 	let pagination = $state<PaginationState>({ pageIndex: page - 1, pageSize: 10 });
 
 	const columns: ColumnDef<Detection>[] = [
 		{
 			id: 'image',
 			cell: ({ row }) => {
-				return renderComponent(CapturedImage, { id: row.original.id });
+				return renderComponent(CapturedImage, {
+					id: row.original.id,
+					cctv: row.original.cctv,
+					date: row.original.timestamp,
+					class: row.original.class
+				});
 			}
 		},
 		{
 			accessorKey: 'class',
 			header: () => $t('common.class'),
-			cell: ({ row }) => {
-				const snippet = createRawSnippet<[]>(() => {
-					return {
-						render: () => `<p>${$t(`common.${row.original.class}`)}</p>`
-					};
-				});
-				return renderSnippet(snippet, []);
-			}
+			cell: ({ row }) => $t(`common.${row.original.class}`)
 		},
 		{
 			accessorKey: 'timestamp',
 			header: () => $t('common.date'),
-			cell: ({ row }) => {
-				const snippet = createRawSnippet<[]>(() => {
-					return {
-						render: () => `<p>${moment(row.original.timestamp).format('YYYY-MM-DD HH:mm:ss')}</p>`
-					};
-				});
-				return renderSnippet(snippet, []);
-			}
+			cell: ({ row }) => moment(row.original.timestamp).format('YYYY-MM-DD HH:mm:ss')
 		},
 		{
 			accessorKey: 'cctv',
 			header: () => $t('common.cctv'),
-			cell: ({ row }) => {
-				const snippet = createRawSnippet<[]>(() => {
-					return {
-						render: () => `<p>${row.original.cctv}</p>`
-					};
-				});
-				return renderSnippet(snippet, []);
-			}
+			cell: ({ row }) => row.original.cctv
 		}
 	];
 
@@ -128,34 +106,32 @@
 	</Table.Root>
 </div>
 <br />
-{#if totalPage > 1}
-	<Pagination.Root count={totalPage} perPage={10} bind:page>
-		{#snippet children({ pages, currentPage })}
-			<Pagination.Content>
+<Pagination.Root {count} perPage={10} bind:page>
+	{#snippet children({ pages, currentPage })}
+		<Pagination.Content>
+			<Pagination.Item>
+				<Pagination.PrevButton onclick={() => table.previousPage()}>
+					<ChevronLeft class="size-4" />
+				</Pagination.PrevButton>
+			</Pagination.Item>
+			{#each pages as page (page.key)}
 				<Pagination.Item>
-					<Pagination.PrevButton onclick={() => table.previousPage()}>
-						<ChevronLeft class="size-4" />
-					</Pagination.PrevButton>
+					{#if page.type === 'ellipsis'}
+						<Pagination.Ellipsis />
+					{:else}
+						<Pagination.Link
+							{page}
+							isActive={currentPage === page.value}
+							onclick={() => table.setPageIndex(page.value)}>{page.value}</Pagination.Link
+						>
+					{/if}
 				</Pagination.Item>
-				{#each pages as page (page.key)}
-					<Pagination.Item>
-						{#if page.type === 'ellipsis'}
-							<Pagination.Ellipsis />
-						{:else}
-							<Pagination.Link
-								{page}
-								isActive={currentPage === page.value}
-								onclick={() => table.setPageIndex(page.value)}>{page.value}</Pagination.Link
-							>
-						{/if}
-					</Pagination.Item>
-				{/each}
-				<Pagination.Item>
-					<Pagination.NextButton onclick={() => table.nextPage()}>
-						<ChevronRight class="size-4" />
-					</Pagination.NextButton>
-				</Pagination.Item>
-			</Pagination.Content>
-		{/snippet}
-	</Pagination.Root>
-{/if}
+			{/each}
+			<Pagination.Item>
+				<Pagination.NextButton onclick={() => table.nextPage()}>
+					<ChevronRight class="size-4" />
+				</Pagination.NextButton>
+			</Pagination.Item>
+		</Pagination.Content>
+	{/snippet}
+</Pagination.Root>

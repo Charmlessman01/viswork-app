@@ -13,6 +13,17 @@ export const VEHICLE_ANALYTICS = graphql(`
 	}
 `);
 
+export const CROWD_ANALYTICS = graphql(`
+	query CrowdAnalytics($span: AnalyticsSpan!, $cctvId: Id!) {
+		crowdChart(span: $span, cctvId: $cctvId) {
+			date
+			unknown
+			male
+			female
+		}
+	}
+`);
+
 export const TOTAL_DETECTIONS = graphql(`
 	query TotalDetections($classes: [String!]!, $startDate: DateTime!, $endDate: DateTime!) {
 		totalDetections(classes: $classes, startDate: $startDate, endDate: $endDate)

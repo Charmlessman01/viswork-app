@@ -1,4 +1,5 @@
 import { env } from '$env/dynamic/private';
+import { trimUrl } from '@/utils';
 import BaseApi, { type ApiResult } from './base';
 
 /**
@@ -27,7 +28,7 @@ export default class PrivateApi extends BaseApi {
 		if (!url) {
 			throw new Error('PRIVATE_API_URL is not set');
 		}
-		super(url);
+		super(trimUrl(url));
 	}
 
 	/**

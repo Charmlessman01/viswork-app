@@ -1,0 +1,8 @@
+services:
+  viswork-app:
+    image: viswork-app
+    network_mode: host
+    environment:
+      PRIVATE_API_URL: http://10.0.1.9:1451/
+      PUBLIC_API_URL: http://10.0.1.9:1451/
+      ORIGIN: http://10.0.1.9:3000

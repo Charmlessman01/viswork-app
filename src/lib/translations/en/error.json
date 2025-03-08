@@ -1,10 +1,17 @@
 {
-  "invalid_email": "The email you entered are invalid",
-  "password_too_short": "Password must be at least 8 characters long",
-  "password_no_number": "Password must contain at least one number",
-  "password_no_lowercase": "Password must contain at least one lowercase letter",
-  "password_no_uppercase": "Password must contain at least one uppercase letter",
-  "password_no_special_character": "Password must contain at least one special character",
-  "passwords_do_not_match": "Password do not match",
-  "not-allowed": "You doesn't have permission to visit this page"
+	"invalid_email": "The email you entered are invalid",
+	"password_too_short": "Password must be at least 8 characters long",
+	"password_no_number": "Password must contain at least one number",
+	"password_no_lowercase": "Password must contain at least one lowercase letter",
+	"password_no_uppercase": "Password must contain at least one uppercase letter",
+	"password_no_special_character": "Password must contain at least one special character",
+	"passwords_do_not_match": "Password do not match",
+	"not-allowed": "You doesn't have permission to visit this page",
+	"name_required": "Name required",
+	"no_results": "No results",
+	"permissions_required": "Permissions required",
+	"rtsp_required": "Rtsp required",
+	"notFound": "Page not found. The requested resource could not be located.",
+	"internal": "Something went wrong on our end. Please try again later. If the problem persists, contact the administrator.",
+	"invalid_file": "Invalid file type, expected {{expected}}"
 }

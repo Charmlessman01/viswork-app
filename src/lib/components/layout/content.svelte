@@ -15,9 +15,8 @@
 	let { children, title, scrollable = false, permissions = [] }: Props = $props();
 
 	const { me } = useAuthContext();
-	const user = me();
 	const hasPermission = permissions.every((permission) =>
-		user.data.role.permissions.includes(permission)
+		me.data.role.permissions.includes(permission)
 	);
 </script>
 
@@ -27,7 +26,7 @@
 
 {#if hasPermission}
 	<div class="flex h-full w-full flex-1 flex-col overflow-hidden">
-		<div class="pt-4">
+		<div class="py-4">
 			<h1 class="text-2xl font-semibold">{title}</h1>
 		</div>
 		{#if scrollable}

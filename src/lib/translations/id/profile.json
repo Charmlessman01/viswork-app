@@ -1,0 +1,24 @@
+{
+	"title": "Profil",
+	"avatar": {
+		"title": "Avatar",
+		"description": "Maks 2mb, format PNG atau JPEG."
+	},
+	"change": "Ubah",
+	"email": {
+		"title": "Alamat Email",
+		"description": "Alamat email utama untuk akun anda"
+	},
+	"name": {
+		"title": "Nama",
+		"description": "Nama akun anda"
+	},
+	"password": {
+		"title": "Kata Sandi",
+		"description": "Kata sandi yang digunakan untuk mengakses akun Anda"
+	},
+	"service": "Status Layanan",
+	"serviceDescription": "Masa berlaku layanan. Jika Anda ingin memperpanjangnya, hubungi admin.",
+	"saving": "Menyimpan...",
+	"saved": "Tersimpan"
+}

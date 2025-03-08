@@ -1,0 +1,24 @@
+{
+	"title": "Profile",
+	"avatar": {
+		"title": "Avatar",
+		"description": "Max 2mb, PNG or JPEG format."
+	},
+	"change": "Change",
+	"email": {
+		"title": "Email Address",
+		"description": "The main email address for the account"
+	},
+	"name": {
+		"title": "Name",
+		"description": "Your account name"
+	},
+	"password": {
+		"title": "Password",
+		"description": "The password used to access your account"
+	},
+	"service": "Service Status",
+	"serviceDescription": "The validity period of the services. If you want to extend it, contact the admin.",
+	"saving": "Saving...",
+	"saved": "Saved"
+}

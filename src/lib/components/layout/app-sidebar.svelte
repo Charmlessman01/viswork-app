@@ -3,14 +3,24 @@
 	import Logo from '@/components/images/logo.svelte';
 	import { t } from '@/translations';
 	import type { ComponentType } from 'svelte';
-	import { ChartBar, Home, ParkingSquare, Video, type Icon } from 'lucide-svelte';
+	import {
+		Cctv,
+		ChartBar,
+		Computer,
+		Home,
+		ParkingSquare,
+		Shield,
+		User,
+		Video,
+		type Icon
+	} from 'lucide-svelte';
 	import { page } from '$app/state';
 	import { IsTablet } from '@/hooks/is-tablet.svelte';
 	import ThemeSwitcher from './theme-switcher.svelte';
-	import { env } from '$env/dynamic/public';
 	import LanguageSwitcher from './language-switcher.svelte';
 	import Logout from './logout.svelte';
 	import { IsMobile } from '@/hooks/is-mobile.svelte';
+	import { AppVariant, getAppVariant } from '@/const';
 
 	interface SidebarGroups {
 		[key: string]: {
@@ -19,6 +29,8 @@
 			route: string;
 		}[];
 	}
+
+	const variant = getAppVariant();
 
 	const groups: SidebarGroups = {
 		main: [
@@ -41,6 +53,30 @@
 				name: $t('common.analytics'),
 				icon: ChartBar,
 				route: '/analytics'
+			}
+		],
+		management: [
+			{
+				name: $t('common.cctv'),
+				icon: Cctv,
+				route: '/cctv'
+			},
+			{
+				name: $t('common.user'),
+				icon: User,
+				route: '/user'
+			},
+			{
+				name: $t('common.role'),
+				icon: Shield,
+				route: '/role'
+			}
+		],
+		other: [
+			{
+				name: $t('common.system'),
+				icon: Computer,
+				route: '/system'
 			}
 		]
 	};
@@ -88,7 +124,7 @@
 		<LanguageSwitcher />
 		<ThemeSwitcher />
 		<Logout />
-		{#if sidebar.open && env.PUBLIC_APP_VARIANT !== 'sag'}
+		{#if sidebar.open && variant !== AppVariant.Sag}
 			<div class="rounded-md bg-muted p-2 text-xs">
 				Powered by <a href="https://sansathan.io" class="text-primary">Sans Athan Group</a>
 			</div>

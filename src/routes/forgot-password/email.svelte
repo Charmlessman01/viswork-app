@@ -3,17 +3,33 @@
 	import { t } from '@/translations';
 	import CardLayout from './card-layout.svelte';
 	import Button from '@/components/ui/button/button.svelte';
+	import PublicApi from '@/services/api/public-api';
+	import { get } from 'svelte/store';
+	import { toast } from 'svelte-sonner';
 
 	type Props = {
 		step: number;
+		csrf: string;
+		email: string;
+		token: string;
 	};
 
-	let { step = $bindable(1) }: Props = $props();
-
+	let {
+		step = $bindable(1),
+		csrf,
+		email: value = $bindable(''),
+		token = $bindable('')
+	}: Props = $props();
+	const api = new PublicApi();
 	const email = Input.createInput('email', 'email', $t('common.placeholder.email'), '');
 	let emailValid = email.valid;
 
-	function onclick() {
+	async function onclick() {
+		const res = await api.forgotPassword(get(email.value), csrf);
+		console.log(res);
+		if ('error' in res) return toast.error(res.error);
+		value = get(email.value);
+		token = res.data.token;
 		step += 1;
 	}
 </script>

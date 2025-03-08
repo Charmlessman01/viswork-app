@@ -28,7 +28,7 @@
 			class={buttonVariants({
 				variant: 'ghost',
 				size: sidebar.open ? 'default' : 'icon',
-				class: sidebar.open ? 'justify-start' : ''
+				class: sidebar.open ? 'w-full justify-start' : ''
 			})}
 		>
 			<LogOutIcon class="text-destructive" />

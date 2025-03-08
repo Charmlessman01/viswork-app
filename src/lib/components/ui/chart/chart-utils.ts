@@ -1,4 +1,4 @@
-export const THEMES = { light: "", dark: ".dark" } as const;
+export const THEMES = { light: '', dark: '.dark' } as const;
 
 export type ChartConfig = {
 	[k in string]: {
@@ -15,7 +15,7 @@ export type ChartConfig = {
 // Helper to extract item config from a payload.
 export function getPayloadConfigFromPayload(config: ChartConfig, payload: unknown) {
 	// Ensure the payload is an object
-	if (typeof payload !== "object" || payload === null) return;
+	if (typeof payload !== 'object' || payload === null) return;
 
 	// Determine if this is a cDomain/cRange chart based on the config -> payload mapping
 	// so we need to determine if our payload has the value or the key
@@ -35,7 +35,7 @@ export function getPayloadConfigFromPayload(config: ChartConfig, payload: unknow
 				if (itemConfig) {
 					return {
 						...itemConfig, // chartConfig properties (label, color, etc.)
-						value: itemValue, // payload value
+						value: itemValue // payload value
 					};
 				}
 			})
@@ -50,16 +50,16 @@ export function getPayloadConfigFromPayload(config: ChartConfig, payload: unknow
 				if (itemConfig) {
 					// try to get color from the config using the value
 					let payloadColor = itemConfig?.color;
-					if (!payloadColor && "color" in payload) {
+					if (!payloadColor && 'color' in payload) {
 						const color = payload.color;
-						if (typeof color === "string") {
+						if (typeof color === 'string') {
 							payloadColor = color;
 						}
 					}
 					return {
 						...itemConfig, // chartConfig properties (label, color, etc.)
 						color: payloadColor, // color from payload vs from config since we're in a cDomain/cRange chart
-						value: itemValue, // payload value
+						value: itemValue // payload value
 					};
 				}
 			})

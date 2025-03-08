@@ -1,7 +1,7 @@
 <script lang="ts">
 	import * as Card from '@/components/ui/card';
 	import * as Chart from '@/components/ui/chart';
-	import type { ChartData } from './types';
+	import type { VehicleChartData } from './types';
 	import { t } from '@/translations';
 	import ChartLegend from '@/components/custom/chart/chart-legend.svelte';
 	import { LineChart, Tooltip } from 'layerchart';
@@ -11,7 +11,7 @@
 
 	type Props = {
 		span: string;
-		data: ChartData[];
+		data: VehicleChartData[];
 		loading: boolean;
 	};
 
@@ -62,14 +62,18 @@
 	};
 </script>
 
-<Card.Root class="relative flex h-[500px] w-full flex-col overflow-hidden">
+<Card.Root class="relative flex h-[350px] w-full flex-col overflow-hidden md:h-[500px]">
 	<Card.Header>
 		<div class="flex items-center gap-4">
-			<ChartLegend label={$t('common.car')} color="bg-primary" value={cars} />
-			<ChartLegend label={$t('common.truck')} color="bg-green-500" value={trucks} />
-			<ChartLegend label={$t('common.bus')} color="bg-yellow-500" value={buses} />
-			<ChartLegend label={$t('common.motorcycle')} color="bg-orange-500" value={motorcycles} />
-			<ChartLegend label={$t('common.bicycle')} color="bg-blue-500" value={bikes} />
+			<ChartLegend label={$t('common.car')} color="bg-[var(--chart-car)]" value={cars} />
+			<ChartLegend label={$t('common.truck')} color="bg-[var(--chart-truck)]" value={trucks} />
+			<ChartLegend label={$t('common.bus')} color="bg-[var(--chart-bus)]" value={buses} />
+			<ChartLegend
+				label={$t('common.motorcycle')}
+				color="bg-[var(--chart-motorcycle)]"
+				value={motorcycles}
+			/>
+			<ChartLegend label={$t('common.bicycle')} color="bg-[var(--chart-bicycle)]" value={bikes} />
 		</div>
 	</Card.Header>
 	<Card.Content class="h-full w-full flex-1 overflow-hidden">

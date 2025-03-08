@@ -46,6 +46,9 @@
 		--chart-bus: oklch(0.795 0.184 86.047);
 		--chart-motorcycle: oklch(0.705 0.213 47.604);
 		--chart-bicycle: oklch(0.623 0.214 259.815);
+		--chart-person: oklch(0.623 0.214 259.815);
+		--chart-person-female: hsl(var(--primary));
+		--chart-person-male: oklch(0.47 0.14 37);
 	}
 
 	.dark {
@@ -60,7 +63,7 @@
 		--border: 0 0% 14.9%;
 		--input: 0 0% 14.9%;
 		--primary: 358 69% 46%;
-		--primary-foreground: 0 0% 9%;
+		--primary-foreground: 0, 0%, 98%;
 		--secondary: 0 0% 14.9%;
 		--secondary-foreground: 0 0% 98%;
 		--accent: 0 0% 14.9%;

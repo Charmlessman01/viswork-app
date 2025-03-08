@@ -4,22 +4,29 @@
 	import { t } from '@/translations';
 	import Button from '@/components/ui/button/button.svelte';
 	import { REGEXP_ONLY_DIGITS } from 'bits-ui';
+	import PublicApi from '@/services/api/public-api';
+	import { toast } from 'svelte-sonner';
 
 	type Props = {
 		step: number;
+		email: string;
+		token: string;
 	};
 
-	let { step = $bindable(1) }: Props = $props();
+	let { step = $bindable(1), email, token }: Props = $props();
 	let otp = $state('');
+	const api = new PublicApi();
 
-	function onclick() {
+	async function onclick() {
+		const res = await api.forgotPasswordOtp(otp, token);
+		if ('error' in res) return toast.error(res.error);
 		step += 1;
 	}
 </script>
 
 <CardLayout
 	title={$t('forgot-password.step.otp.title')}
-	description={$t('forgot-password.step.otp.description', { email: 'example@example.com' })}
+	description={$t('forgot-password.step.otp.description', { email })}
 >
 	<div class="flex justify-center">
 		<InputOtp.Root maxlength={6} bind:value={otp} pattern={REGEXP_ONLY_DIGITS}>

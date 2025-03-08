@@ -6,13 +6,13 @@
 	type Props = {
 		value: string;
 		placeholder: string;
-        class?: string;
+		class?: string;
 	};
 
 	let { value = $bindable(''), placeholder, class: className }: Props = $props();
 </script>
 
-<div class={cn("relative", className)}>
-    <Search class="absolute size-4 text-muted-foreground left-3 top-1/2 -translate-y-1/2" />
+<div class={cn('relative', className)}>
+	<Search class="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
 	<Input type="search" bind:value {placeholder} class="pl-10" />
 </div>

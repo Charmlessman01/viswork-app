@@ -1,10 +1,17 @@
 {
-  "invalid_email": "Alamat email yang anda masukan tidak valid",
-  "password_too_short": "Kata sandi harus memiliki minimal 8 karakter",
-  "password_no_number": "Kata sandi harus mengandung minimal satu angka",
-  "password_no_lowercase": "Kata sandi harus mengandung minimal satu huruf kecil",
-  "password_no_uppercase": "Kata sandi harus mengandung minimal satu huruf besar",
-  "password_no_special_character": "Kata sandi harus mengandung minimal satu karakter khusus",
-  "passwords_do_not_match": "Kata sandi tidak sama",
-  "not-allowed": "Kamu tidak memiliki izin untuk membuka halaman ini"
+	"invalid_email": "Alamat email yang anda masukan tidak valid",
+	"password_too_short": "Kata sandi harus memiliki minimal 8 karakter",
+	"password_no_number": "Kata sandi harus mengandung minimal satu angka",
+	"password_no_lowercase": "Kata sandi harus mengandung minimal satu huruf kecil",
+	"password_no_uppercase": "Kata sandi harus mengandung minimal satu huruf besar",
+	"password_no_special_character": "Kata sandi harus mengandung minimal satu karakter khusus",
+	"passwords_do_not_match": "Kata sandi tidak sama",
+	"not-allowed": "Kamu tidak memiliki izin untuk membuka halaman ini",
+	"name_required": "Nama tidak boleh kosong",
+	"no_results": "Tidak ada hasil",
+	"permissions_required": "Perizinan tidak boleh kosong",
+	"rtsp_required": "Rtsp tidak boleh kosong",
+	"notFound": "Halaman tidak ditemukan. Sumber daya yang diminta tidak dapat ditemukan.",
+	"internal": "Terjadi kesalahan pada sistem kami. Silakan coba lagi nanti. Jika masalah berlanjut, hubungi administrator.",
+	"invalid_file": "File tidak valid, diharapkan {{expected}}"
 }

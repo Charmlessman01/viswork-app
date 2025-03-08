@@ -1,0 +1,11 @@
+{
+	"serverInfo": "Server Information",
+	"os": "Operating System",
+	"cpu": "Processor (CPU)",
+	"storage": "Storage (Disk)",
+	"memory": "Memory (RAM)",
+	"used": "Used",
+	"available": "Available",
+	"usedPercentage": "({{percentage}}% used)",
+	"appVersion": "App Version"
+}

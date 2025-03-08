@@ -23,6 +23,7 @@ export const load: LayoutServerLoad = async ({ cookies }) => {
 	if (!accessToken) {
 		const result = await api.refresh_token(refreshToken);
 		if ('error' in result) {
+			console.error(result.error);
 			cookies.delete('access_token', {
 				path: '/'
 			});
@@ -36,6 +37,7 @@ export const load: LayoutServerLoad = async ({ cookies }) => {
 
 	const result = await api.check_auth(accessToken);
 	if ('error' in result) {
+		console.error(result.error);
 		cookies.delete('access_token', {
 			path: '/'
 		});
@@ -49,6 +51,7 @@ export const load: LayoutServerLoad = async ({ cookies }) => {
 	const user = await client.query<MeQuery>(ME, {}).toPromise();
 
 	if (!user.data?.me) {
+		console.error('Failed to get user', user);
 		throw error(500, 'Failed to get user');
 	}
 

@@ -1,4 +1,4 @@
-import { untrack } from "svelte";
+import { untrack } from 'svelte';
 
 const TABLET_MIN_BREAKPOINT = 768;
 const TABLET_MAX_BREAKPOINT = 1024;
@@ -10,17 +10,16 @@ export class IsTablet {
 		$effect(() => {
 			return untrack(() => {
 				const mql = window.matchMedia(
-					`(min-width: ${TABLET_MIN_BREAKPOINT}px) and (max-width: ${TABLET_MAX_BREAKPOINT - 1}px)`,
+					`(min-width: ${TABLET_MIN_BREAKPOINT}px) and (max-width: ${TABLET_MAX_BREAKPOINT - 1}px)`
 				);
 				const onChange = () => {
 					this.#current =
-						window.innerWidth >= TABLET_MIN_BREAKPOINT &&
-						window.innerWidth < TABLET_MAX_BREAKPOINT;
+						window.innerWidth >= TABLET_MIN_BREAKPOINT && window.innerWidth < TABLET_MAX_BREAKPOINT;
 				};
-				mql.addEventListener("change", onChange);
+				mql.addEventListener('change', onChange);
 				onChange();
 				return () => {
-					mql.removeEventListener("change", onChange);
+					mql.removeEventListener('change', onChange);
 				};
 			});
 		});

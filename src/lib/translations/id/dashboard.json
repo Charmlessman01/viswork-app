@@ -1,10 +1,10 @@
 {
-  "than_last_month": "Dari bulan lalu",
-  "chart": {
-    "title": "Total Statistik",
-    "period": "Pilih rentang",
-    "weekly": "Mingguan",
-    "monthly": "Bulanan",
-    "yearly": "Tahunan"
-  }
+	"than_last_month": "Dari bulan lalu",
+	"chart": {
+		"title": "Total Statistik",
+		"period": "Pilih rentang",
+		"weekly": "Mingguan",
+		"monthly": "Bulanan",
+		"yearly": "Tahunan"
+	}
 }

@@ -145,7 +145,7 @@
 	});
 </script>
 
-<Card.Root class="flex h-[300px] md:h-full w-full flex-1 flex-col overflow-hidden">
+<Card.Root class="flex h-[300px] w-full flex-1 flex-col overflow-hidden md:h-full">
 	<Card.Header>
 		<div class="flex items-center justify-between">
 			<Card.Title>{$t('dashboard.chart.title')}</Card.Title>

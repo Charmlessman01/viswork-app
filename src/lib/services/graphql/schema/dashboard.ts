@@ -19,7 +19,7 @@ export const DASHBOARD_CHART = graphql(`
 	query DashboardChart {
 		dashboardChart {
 			date
-			value	
+			value
 		}
-	}	
+	}
 `);

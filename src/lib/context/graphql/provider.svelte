@@ -5,6 +5,7 @@
 	import { cacheExchange, Client, fetchExchange, subscriptionExchange } from '@urql/core';
 	import { useAuthContext } from '../auth';
 	import { createClient as createWsClient } from 'graphql-ws';
+	import { trimUrl } from '@/utils';
 
 	type Props = {
 		children: Snippet<[]>;
@@ -13,7 +14,7 @@
 	let { children }: Props = $props();
 	const { accessToken } = useAuthContext();
 
-	const apiUrl = env.PUBLIC_API_URL ?? '';
+	const apiUrl = trimUrl(env.PUBLIC_API_URL ?? '');
 	const wsClient = createWsClient({ url: `${apiUrl}/graphql/ws` });
 	const client = new Client({
 		url: `${apiUrl}/graphql`,

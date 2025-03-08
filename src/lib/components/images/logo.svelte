@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { env } from '$env/dynamic/public';
-	const variant = env.PUBLIC_APP_VARIANT || 'sag';
+	import { AppVariant, getAppVariant } from '@/const';
+	const variant = getAppVariant();
 
 	interface Props {
 		placement?: 'login' | 'navbar' | 'sidebar';
@@ -10,7 +10,7 @@
 	let { placement, showText = true }: Props = $props();
 </script>
 
-{#if variant === 'diskominfo-nganjuk'}
+{#if variant === AppVariant.DiskominfoNgk}
 	<div class="flex items-center gap-2">
 		<img
 			src="/diskominfo-nganjuk.png"
@@ -28,7 +28,7 @@
 			Diskominfo Kab. Nganjuk
 		</h1>
 	</div>
-{:else if variant === 'sag'}
+{:else if variant === AppVariant.Sag}
 	<div class="flex items-center gap-2">
 		<img
 			src="/sag.png"

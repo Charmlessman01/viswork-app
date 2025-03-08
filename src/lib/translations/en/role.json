@@ -1,0 +1,24 @@
+{
+	"add": {
+		"title": "Add Role"
+	},
+	"name": "Name",
+	"permissions": "Permissions",
+	"description": "Description",
+	"placeholder": {
+		"name": "Enter role name",
+		"description": "Enter role description (optional)",
+		"permissions": "Select Permissions"
+	},
+	"adding": "Adding role...",
+	"added": "Role added",
+	"delete": {
+		"title": "Delete Role",
+		"description": "Are you sure you want to delete role {{name}}?"
+	},
+	"deleted": "Role deleted",
+	"edit": {
+		"title": "Edit Role"
+	},
+	"updated": "Role has been updated"
+}

@@ -1,0 +1,11 @@
+{
+	"serverInfo": "Informasi Server",
+	"os": "Sistem Operasi",
+	"cpu": "Prosesor (CPU)",
+	"storage": "Penyimpanan (Disk)",
+	"memory": "Memory (RAM)",
+	"used": "Digunakan",
+	"available": "Tersedia",
+	"usedPercentage": "({{percentage}}% Digunakan)",
+	"appVersion": "Versi Aplikasi"
+}

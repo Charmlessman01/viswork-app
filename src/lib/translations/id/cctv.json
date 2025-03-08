@@ -1,0 +1,25 @@
+{
+	"add": {
+		"title": "Tambah CCTV"
+	},
+	"name": "Nama",
+	"description": "Deskripsi",
+	"status": "Status",
+	"placeholder": {
+		"name": "Masukan nama cctv",
+		"description": "Masukan deskripsi cctv (opsional)",
+		"rtsp": "Masukan rtsp cctv"
+	},
+	"adding": "Menambahkan cctv...",
+	"added": "Cctv ditambahkan",
+	"rtsp": "Rtsp",
+	"deleted": "Cctv dihapus",
+	"delete": {
+		"title": "Hapus Cctv",
+		"description": "Apakah kamu yakin ingin menghapus cctv {{name}}?"
+	},
+	"edit": {
+		"title": "Ubah Cctv"
+	},
+	"updated": "Cctv diperbarui"
+}

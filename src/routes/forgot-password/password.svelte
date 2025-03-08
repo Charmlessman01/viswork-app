@@ -4,12 +4,17 @@
 	import { t } from '@/translations';
 	import { get } from 'svelte/store';
 	import Button from '@/components/ui/button/button.svelte';
+	import PublicApi from '@/services/api/public-api';
+	import { toast } from 'svelte-sonner';
 
 	type Props = {
 		step: number;
+		token: string;
 	};
 
-	let { step = $bindable(1) }: Props = $props();
+	let { step = $bindable(1), token }: Props = $props();
+
+	const api = new PublicApi();
 
 	let password = Input.createInput('password', 'password', $t('common.placeholder.password'), '');
 	let passwordValid = password.valid;
@@ -21,7 +26,9 @@
 	);
 	let passwordConfirmValid = passwordConfirm.valid;
 
-	function onclick() {
+	async function onclick() {
+		const res = await api.forgotPasswordReset(get(password.value), token);
+		if ('error' in res) return toast.error(res.error);
 		step += 1;
 	}
 </script>

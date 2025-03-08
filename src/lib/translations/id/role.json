@@ -1,0 +1,24 @@
+{
+	"add": {
+		"title": "Tambah Peran"
+	},
+	"name": "Nama",
+	"permissions": "Perizinan",
+	"description": "Deskripsi",
+	"placeholder": {
+		"name": "Masukan nama role",
+		"description": "Masukan deskripsi role (opsional)",
+		"permissions": "Pilih Perizinan"
+	},
+	"adding": "Menambahkan Peran...",
+	"added": "Berhasil menambahkan peran",
+	"delete": {
+		"title": "Hapus Peran",
+		"description": "Apakah kamu yakin ingin menghapus peran {{name}}"
+	},
+	"deleted": "Role dihapus",
+	"edit": {
+		"title": "Ubah Peran"
+	},
+	"updated": "Peran diperbarui"
+}

@@ -8,7 +8,7 @@ const CONTEXT_KEY = Symbol.for('auth-context');
 interface AuthContext {
 	access_token: Writable<string>;
 	refresh_token: Writable<string>;
-	me(): MeQuery['me'];
+	me: MeQuery['me'];
 	accessToken(): string;
 	refreshToken(): string;
 }

@@ -1,4 +1,4 @@
-export interface ChartData {
+export interface VehicleChartData {
 	date: Date;
 	cars: number;
 	motorcycles: number;
@@ -7,9 +7,9 @@ export interface ChartData {
 	bikes: number;
 }
 
-export interface Detection {
-	id: string;
-	class: string;
-	timestamp: Date;
-	cctv: string;
+export interface CrowdChartData {
+	date: Date;
+	male: number;
+	female: number;
+	unknown: number;
 }

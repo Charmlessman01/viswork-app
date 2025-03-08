@@ -1,0 +1,25 @@
+{
+	"add": {
+		"title": "Add CCTV"
+	},
+	"name": "Name",
+	"description": "Description",
+	"status": "Status",
+	"placeholder": {
+		"name": "Enter cctv name",
+		"description": "Enter cctv description (optional)",
+		"rtsp": "Enter cctv rtsp"
+	},
+	"adding": "Adding cctv...",
+	"added": "Cctv added",
+	"rtsp": "Rtsp",
+	"deleted": "Cctv Deleted",
+	"delete": {
+		"title": "Delete Cctv",
+		"description": "Are you sure you want to delete cctv {{name}}?"
+	},
+	"edit": {
+		"title": "Edit Cctv"
+	},
+	"updated": "Cctv Updated"
+}

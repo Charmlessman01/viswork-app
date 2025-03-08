@@ -1,0 +1,23 @@
+{
+	"email": "Email",
+	"name": "Nama",
+	"role": "Peran",
+	"add": {
+		"title": "Tambah Pengguna"
+	},
+	"placeholder": {
+		"name": "Nama",
+		"role": "Pilih Peran"
+	},
+	"error": {
+		"nameRequired": "Nama tidak boleh kosong"
+	},
+	"adding": "Menambahkan Pengguna",
+	"added": "Pengguna Ditambahkan",
+	"deleted": "Pengguna dihapus",
+	"delete": {
+		"title": "Hapus pengguna",
+		"description": "Apakah kamu yakin ingin menghapus pengguna {{email}}?"
+	},
+	"updated": "User diperbarui"
+}

@@ -1,16 +1,12 @@
 <script lang="ts" generics="T">
 	import type { HTMLInputAttributes } from 'svelte/elements';
-	import type { InputContext } from '.';
+	import type { InputContext, InputValidator } from '.';
 	import { getContext, onMount } from 'svelte';
 	import { Input } from '@/components/ui/input';
 	import { cn } from '@/utils';
 
-	interface Validator<T> {
-		validate: (value: T) => string[];
-	}
-
 	type Props = Omit<HTMLInputAttributes, 'value'> & {
-		validator: Validator<T>;
+		validator: InputValidator<T>;
 	};
 
 	let { class: className, validator, type, ...props }: Props = $props();

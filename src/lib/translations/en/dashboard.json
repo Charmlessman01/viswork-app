@@ -1,10 +1,10 @@
 {
-  "than_last_month": "Than last month",
-  "chart": {
-    "title": "Total Statistics",
-    "period": "Select Span",
-    "weekly": "Weekly",
-    "monthly": "Monthly",
-    "yearly": "Yearly"
-  }
+	"than_last_month": "Than last month",
+	"chart": {
+		"title": "Total Statistics",
+		"period": "Select Span",
+		"weekly": "Weekly",
+		"monthly": "Monthly",
+		"yearly": "Yearly"
+	}
 }

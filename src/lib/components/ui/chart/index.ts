@@ -1,8 +1,8 @@
-import ChartContainer from "./chart-container.svelte";
-import ChartLegend from "./chart-legend.svelte";
-import ChartTooltip from "./chart-tooltip.svelte";
+import ChartContainer from './chart-container.svelte';
+import ChartLegend from './chart-legend.svelte';
+import ChartTooltip from './chart-tooltip.svelte';
 
-export { getPayloadConfigFromPayload, type ChartConfig } from "./chart-utils.js";
+export { getPayloadConfigFromPayload, type ChartConfig } from './chart-utils.js';
 
 export {
 	ChartContainer,
@@ -10,5 +10,5 @@ export {
 	ChartTooltip,
 	ChartContainer as Container,
 	ChartLegend as Legend,
-	ChartTooltip as Tooltip,
+	ChartTooltip as Tooltip
 };

@@ -16,14 +16,11 @@
 
 	const at = writable(accessToken);
 	const rt = writable(refreshToken);
-	const currentUser = writable(me);
 
 	createAuthContext({
 		access_token: at,
 		refresh_token: rt,
-		me() {
-			return get(currentUser);
-		},
+		me,
 		accessToken() {
 			return get(at);
 		},

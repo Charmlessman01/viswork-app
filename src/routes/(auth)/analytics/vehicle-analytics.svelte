@@ -2,12 +2,13 @@
 	import { useGraphqlContext } from '@/context/graphql';
 	import {
 		AnalyticsSpan,
-		type VehicleAnalyticsQuery
+		type VehicleAnalyticsQuery,
+		type VehicleAnalyticsQueryVariables
 	} from '@/services/graphql/__generated__/graphql';
 	import { VEHICLE_ANALYTICS } from '@/services/graphql/schema/analytics';
 	import moment from 'moment';
 	import { toast } from 'svelte-sonner';
-	import type { ChartData } from './types';
+	import type { VehicleChartData } from './types';
 	import VehicleChart from './vehicle-chart.svelte';
 	import VehicleCapture from './vehicle-capture.svelte';
 
@@ -18,7 +19,7 @@
 
 	let { span, cctvId }: Props = $props();
 	const { client } = useGraphqlContext();
-	let data: ChartData[] = $state([]);
+	let data: VehicleChartData[] = $state([]);
 	let loading = $state(false);
 
 	function getSpan(span: string) {
@@ -36,11 +37,11 @@
 		}
 	}
 
-	function processData(res: VehicleAnalyticsQuery['vehicleChart']): ChartData[] {
+	function processData(res: VehicleAnalyticsQuery['vehicleChart']): VehicleChartData[] {
 		if (span === 'daily') {
 			const lastDay = new Date();
 			lastDay.setDate(lastDay.getDate() - 1);
-			const map: Map<string, Omit<ChartData, 'date'>> = new Map();
+			const map: Map<string, Omit<VehicleChartData, 'date'>> = new Map();
 			for (let i = 24; i >= 0; i--) {
 				const now = new Date();
 				now.setHours(now.getHours() - i);
@@ -86,7 +87,7 @@
 			const lastWeek = new Date();
 			lastWeek.setDate(lastWeek.getDate() - 6);
 			console.log(lastWeek);
-			const map: Map<string, Omit<ChartData, 'date'>> = new Map();
+			const map: Map<string, Omit<VehicleChartData, 'date'>> = new Map();
 			for (let i = 6; i >= 0; i--) {
 				const now = new Date();
 				now.setDate(now.getDate() - i);
@@ -131,7 +132,7 @@
 		if (span === 'monthly') {
 			const lastMonth = new Date();
 			lastMonth.setDate(lastMonth.getDate() - 29);
-			const map: Map<string, Omit<ChartData, 'date'>> = new Map();
+			const map: Map<string, Omit<VehicleChartData, 'date'>> = new Map();
 			for (let i = 29; i >= 0; i--) {
 				const now = new Date();
 				now.setDate(now.getDate() - i);
@@ -176,7 +177,7 @@
 		if (span === 'yearly') {
 			const lastYear = new Date();
 			lastYear.setFullYear(lastYear.getFullYear() - 1);
-			const map: Map<string, Omit<ChartData, 'date'>> = new Map();
+			const map: Map<string, Omit<VehicleChartData, 'date'>> = new Map();
 			for (let i = 11; i >= 0; i--) {
 				const now = new Date();
 				now.setMonth(now.getMonth() - i);
@@ -223,7 +224,10 @@
 
 	const load = async () => {
 		loading = true;
-		const { data: res, error } = await client.query<VehicleAnalyticsQuery>(VEHICLE_ANALYTICS, {
+		const { data: res, error } = await client.query<
+			VehicleAnalyticsQuery,
+			VehicleAnalyticsQueryVariables
+		>(VEHICLE_ANALYTICS, {
 			span: getSpan(span),
 			cctvId: cctvId === 'all' ? null : cctvId
 		});

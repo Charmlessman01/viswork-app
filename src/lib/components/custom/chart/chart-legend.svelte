@@ -1,7 +1,9 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
+
 	type Props = {
 		label: string;
-		value: number;
+		value: number | string | Snippet<[]>;
 		color: string;
 	};
 
@@ -14,6 +16,10 @@
 		<span class="text-muted-foreground">{label}</span>
 	</div>
 	<h1 class="font-semibold">
-		{value.toLocaleString()}
+		{#if typeof value === 'number' || typeof value === 'string'}
+			{value.toLocaleString()}
+		{:else}
+			{@render value()}
+		{/if}
 	</h1>
 </div>

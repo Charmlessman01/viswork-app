@@ -1,10 +1,9 @@
 <script lang="ts">
 	import * as Card from '@/components/ui/card';
-	import * as Input from '@/components/custom/input';
 	import { useGraphqlContext } from '@/context/graphql';
 	import { t } from '@/translations';
-	import type { Detection } from './types';
-	import CapturedDetectionTable from '../../../lib/components/custom/table/captured-detection-table.svelte';
+	import type { Detection } from '@/components/custom/table';
+	import CapturedDetectionTable from '@/components/custom/table/captured-detection-table.svelte';
 	import { DETECTIONS, TOTAL_DETECTIONS } from '@/services/graphql/schema/analytics';
 	import { toast } from 'svelte-sonner';
 	import type {
@@ -13,12 +12,12 @@
 		TotalDetectionsQueryVariables
 	} from '@/services/graphql/__generated__/graphql';
 	import DatePicker from '@/components/custom/others/date-picker.svelte';
-	import { type DateValue, now } from '@internationalized/date';
+	import { type DateValue } from '@internationalized/date';
 
 	const { client } = useGraphqlContext();
 	const classes = ['car', 'motorcycle', 'bus', 'truck', 'bike'];
 	const limit = 10;
-	let totalPage = $state(0);
+	let count = $state(0);
 
 	let data: Detection[] = $state([]);
 	let search = $state('');
@@ -63,36 +62,42 @@
 
 		if (error) {
 			toast.error(error.message);
-			totalPage = 0;
+			count = 0;
 			return;
 		}
 
 		if (!data) {
 			toast.error('Failed to get total detections');
-			totalPage = 0;
+			count = 0;
 			return;
 		}
 
-		totalPage = Math.ceil(data.totalDetections / limit);
+		count = data.totalDetections;
 	};
 
 	$effect(() => {
 		if (date) {
-			const startDate = date.toDate('utc');
-			startDate.setUTCHours(0, 0, 0, 0);
+			const startDate = new Date();
+			startDate.setDate(date.day);
+			startDate.setMonth(date.month - 1);
+			startDate.setFullYear(date.year);
+			startDate.setHours(0, 0, 0, 0);
 			const endDate = new Date(startDate);
-			endDate.setUTCHours(23, 59, 59, 999);
+			endDate.setHours(23, 59, 59, 0);
 			refreshTotalPage(startDate, endDate);
 		}
 	});
 
 	$effect(() => {
 		if (date) {
-			const startDate = date.toDate('utc');
-			startDate.setUTCHours(0, 0, 0, 0);
+			const startDate = new Date();
+			startDate.setDate(date.day);
+			startDate.setMonth(date.month - 1);
+			startDate.setFullYear(date.year);
+			startDate.setHours(0, 0, 0, 0);
 			const endDate = new Date(startDate);
-			endDate.setUTCHours(23, 59, 59, 999);
-			
+			endDate.setHours(23, 59, 59, 0);
+
 			const offset = page >= 1 ? (page - 1) * limit : 0;
 			load(startDate, endDate, limit, offset);
 		}
@@ -109,6 +114,6 @@
 		</div>
 	</Card.Header>
 	<Card.Content>
-		<CapturedDetectionTable {data} {totalPage} bind:page />
+		<CapturedDetectionTable {data} bind:page {count} />
 	</Card.Content>
 </Card.Root>
